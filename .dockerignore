@@ -1,0 +1,4 @@
+node_modules
+.git
+mcp-publisher.exe
+*.tgz

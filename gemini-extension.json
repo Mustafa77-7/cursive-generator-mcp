@@ -1,0 +1,11 @@
+{
+  "name": "cursive-generator-mcp",
+  "version": "1.0.0",
+  "description": "Copy-paste cursive Unicode text in 9 styles (script, bold cursive, italic, Old English, outline), convert styled text back to plain, and explain each code point.",
+  "mcpServers": {
+    "cursive-generator": {
+      "command": "npx",
+      "args": ["-y", "cursive-generator-mcp"]
+    }
+  }
+}
