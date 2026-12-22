@@ -1,0 +1,122 @@
+{
+  "author": "Get Cursive Generator",
+  "description": "MCP server that turns text into copy-paste cursive Unicode (script, bold cursive and 7 more styles), converts it back to plain text and explains each code point. From getcursivegenerator.com.",
+  "homepage": "https://getcursivegenerator.com/",
+  "identifier": "mustafa77-7-cursive-generator-mcp",
+  "name": "Get Cursive Generator",
+  "prompts": [],
+  "resources": [],
+  "tags": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "cursive",
+    "cursive-generator",
+    "unicode",
+    "fonts",
+    "text-generator"
+  ],
+  "tools": [
+    {
+      "name": "to_cursive",
+      "title": "Convert text to cursive Unicode",
+      "description": "Turn plain text into copy-paste cursive (or another Unicode letter style) that works in bios, captions and chats. Styles: script (Cursive script), boldScript (Bold cursive), italic (Italic (slanted, not cursive)), boldItalic (Bold italic (slanted, not cursive)), sansItalic (Clean italic (slanted, not cursive)), sansBoldItalic (Clean bold italic (slanted, not cursive)), fraktur (Old English (blackletter, not cursive)), boldFraktur (Bold Old English (blackletter, not cursive)), doubleStruck (Outline (double-struck, not cursive)). Letters A–Z and a–z are converted; digits only where the style has them; everything else is left as it is.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Text to convert, up to 500 characters"
+          },
+          "style": {
+            "default": "script",
+            "description": "Letter style; script is the classic cursive",
+            "type": "string",
+            "enum": [
+              "script",
+              "boldScript",
+              "italic",
+              "boldItalic",
+              "sansItalic",
+              "sansBoldItalic",
+              "fraktur",
+              "boldFraktur",
+              "doubleStruck"
+            ]
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "all_styles",
+      "title": "Show text in every style",
+      "description": "Show the same text in all 9 Unicode letter styles, one per line. The 2 true cursive styles come first; slanted, blackletter and double-struck styles are labelled as not cursive.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Text to convert, up to 500 characters"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "to_plain_text",
+      "title": "Convert styled letters back to plain text",
+      "description": "Turn cursive, bold, italic, Old English or outline Unicode letters back into plain letters and digits (Unicode NFKC normalization).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Styled text, up to 500 characters"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "explain_characters",
+      "title": "Explain the code points in styled text",
+      "description": "For each character: the character, its code point (U+XXXX) and its Unicode block. Shows which cursive letters come from the Mathematical Alphanumeric Symbols block and which from the older Letterlike Symbols block.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Text to explain, up to 50 characters"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    }
+  ],
+  "version": "1.0.0"
+}
